@@ -348,6 +348,7 @@ erDiagram
    DB_USERNAME=root
    DB_PASSWORD=
 
+   DELAY_THRESHOLD_HOURS=12
    CARGOTRACE_DELAY_THRESHOLD_HOURS=12
 
    OPEN_METEO_URL=https://api.open-meteo.com/v1/forecast
@@ -380,7 +381,7 @@ erDiagram
 
 ## 🧪 Running Tests
 
-CargoTrace includes a comprehensive suite of **144 automated unit and feature tests (523 assertions)** covering authentication, authorization, CRUD validation, state transitions, delay matrices, and API endpoints.
+CargoTrace includes a comprehensive suite of **146 automated unit and feature tests (538 assertions)** covering authentication, authorization, CRUD validation, state transitions, delay matrices, and API endpoints.
 
 To safeguard local MySQL demo data, the test suite is configured in [phpunit.xml](file:///c:/xampp/htdocs/cargotrace/phpunit.xml) to execute against an **isolated in-memory SQLite database** (`:memory:`):
 
@@ -474,6 +475,8 @@ CargoTrace proudly builds upon open-source software and open web services:
 - **[Tailwind CSS](https://tailwindcss.com/)**: Utility-first CSS framework (Tailwind Labs).
 - **[Leaflet.js](https://leafletjs.com/)**: Open-source JavaScript library for interactive maps (Vladimir Agafonkin and contributors).
 - **[OpenStreetMap](https://www.openstreetmap.org/)**: Map data &copy; OpenStreetMap contributors under the Open Database License (ODbL).
+- **[Esri](https://www.esri.com/)**: World Street Map & World Imagery Satellite map tiles for crisp geospatial visualization.
+- **[globe.gl](https://globe.gl/)**: 3D interactive WebGL globe data visualization library using Three.js.
 - **[Chart.js](https://www.chartjs.org/)**: Flexible JavaScript charting library for designers and developers.
 - **[Open-Meteo](https://open-meteo.com/)**: Open-source weather API providing free, accurate meteorological data.
 - **[Nominatim](https://nominatim.org/)**: Open-source search and reverse geocoding engine using OpenStreetMap data.
