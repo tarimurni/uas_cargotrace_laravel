@@ -8,6 +8,7 @@ use App\Models\Notification;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -16,16 +17,16 @@ class DashboardController extends Controller
     /**
      * Handle incoming request for operational dashboard.
      */
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request): View|RedirectResponse
     {
         $user = $request->user();
 
-        $shipmentQuery = Shipment::query();
-
-        // Customer sees only their own shipments
+        // Customer is redirected to dedicated Home portal
         if ($user->isCustomer()) {
-            $shipmentQuery->where('customer_id', $user->id);
+            return redirect()->route('home');
         }
+
+        $shipmentQuery = Shipment::query();
 
         // MySQL Direct Aggregations
         $totalShipments = (clone $shipmentQuery)->count();

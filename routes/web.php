@@ -12,13 +12,20 @@ use App\Http\Controllers\TrackingEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return auth()->user()->isCustomer()
+        ? redirect()->route('home')
+        : redirect()->route('dashboard');
 });
 
 Route::middleware(['auth'])->group(function () {
-    // Dashboard & 3D Globe Data
+    // Customer Home
+    Route::get('/home', \App\Http\Controllers\HomeController::class)->name('home');
+
+    // Dashboard & 3D Globe Data (Admin & Operator only, Customer redirected to /home)
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/api/global-globe-shipments', function (\Illuminate\Http\Request $request) {
         return response()->json(\App\Http\Controllers\DashboardController::getGlobalShipmentData($request->user()));

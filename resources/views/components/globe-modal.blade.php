@@ -93,10 +93,10 @@
                     <button type="button" onclick="closeGlobeModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">
                         Tutup
                     </button>
-                    <!-- Tombol "Lihat Detail di Dashboard" -->
-                    <a href="{{ route('dashboard') }}#global-map" onclick="closeGlobeModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-md shadow-sky-600/20 transition">
+                    <!-- Tombol "Lihat Detail" -->
+                    <a href="{{ Auth::check() && Auth::user()->isCustomer() ? route('home') : route('dashboard') . '#global-map' }}" onclick="closeGlobeModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-md shadow-sky-600/20 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                        Lihat Detail di Dashboard
+                        {{ Auth::check() && Auth::user()->isCustomer() ? 'Lihat Kargo Saya' : 'Lihat Detail di Dashboard' }}
                     </a>
                 </div>
             </div>

@@ -32,7 +32,22 @@ class AuthFeatureTest extends TestCase
         ]);
 
         $this->assertAuthenticatedAs($this->user);
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('home', absolute: false));
+
+        // Test operator login redirects to dashboard
+        $operator = User::factory()->create([
+            'email' => 'operator_auth@cargotrace.com',
+            'password' => bcrypt('password123'),
+            'role' => 'operator',
+        ]);
+
+        $this->post(route('logout'));
+        $operatorResponse = $this->post(route('login'), [
+            'email' => 'operator_auth@cargotrace.com',
+            'password' => 'password123',
+        ]);
+        $this->assertAuthenticatedAs($operator);
+        $operatorResponse->assertRedirect(route('dashboard', absolute: false));
     }
 
     public function test_user_cannot_login_with_invalid_credentials_via_web(): void
@@ -52,10 +67,16 @@ class AuthFeatureTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    public function test_root_route_redirects_authenticated_user_to_dashboard(): void
+    public function test_root_route_redirects_authenticated_user_to_dashboard_or_home(): void
     {
+        // Customer redirects to home
         $response = $this->actingAs($this->user)->get('/');
-        $response->assertRedirect(route('dashboard'));
+        $response->assertRedirect(route('home'));
+
+        // Operator redirects to dashboard
+        $operator = User::factory()->create(['role' => 'operator']);
+        $opResponse = $this->actingAs($operator)->get('/');
+        $opResponse->assertRedirect(route('dashboard'));
     }
 
     public function test_unauthenticated_user_accessing_protected_web_routes_is_redirected_to_login(): void

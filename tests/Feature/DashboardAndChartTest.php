@@ -146,11 +146,27 @@ class DashboardAndChartTest extends TestCase
         $response->assertSee('setView([15, 30], 2)', false);
     }
 
-    public function test_dashboard_is_scoped_for_customer(): void
+    public function test_customer_accessing_dashboard_is_redirected_to_home(): void
     {
         $response = $this->actingAs($this->customer)->get(route('dashboard'));
 
+        $response->assertRedirect(route('home'));
+    }
+
+    public function test_customer_can_view_home_portal(): void
+    {
+        $response = $this->actingAs($this->customer)->get(route('home'));
+
         $response->assertStatus(200);
         $response->assertSee('Kargo Saya');
+        $response->assertSee($this->customer->name);
+        $response->assertSee('CT-DASH-001');
+    }
+
+    public function test_operator_accessing_home_is_redirected_to_dashboard(): void
+    {
+        $response = $this->actingAs($this->operator)->get(route('home'));
+
+        $response->assertRedirect(route('dashboard'));
     }
 }
