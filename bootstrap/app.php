@@ -21,7 +21,32 @@ return Application::configure(basePath: dirname(__DIR__))
             return $request->is('api/*') || $request->expectsJson();
         });
 
+        // Graceful handling for 419 TokenMismatchException / Page Expired
         $exceptions->render(function (Throwable $e, \Illuminate\Http\Request $request) {
+            $isCsrfMismatch = $e instanceof \Illuminate\Session\TokenMismatchException
+                || ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface && $e->getStatusCode() === 419)
+                || ($e->getPrevious() instanceof \Illuminate\Session\TokenMismatchException);
+
+            if ($isCsrfMismatch) {
+                if ($request->is('api/*') || $request->expectsJson()) {
+                    return response()->json([
+                        'message' => 'CSRF token mismatch. Sesi telah habis.',
+                    ], 419);
+                }
+
+                $message = 'Halaman diperbarui karena sesi habis, silakan ulangi.';
+                $previous = url()->previous();
+
+                $target = ($previous && $previous !== url()->current())
+                    ? redirect()->back()
+                    : (auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
+
+                return $target
+                    ->withInput($request->except(['_token', 'password', 'password_confirmation']))
+                    ->with('status', $message)
+                    ->with('error', $message);
+            }
+
             if ($request->is('api/*') || $request->expectsJson()) {
                 if ($e instanceof \Illuminate\Validation\ValidationException) {
                     return response()->json([
