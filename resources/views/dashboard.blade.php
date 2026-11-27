@@ -611,9 +611,21 @@
                         globalMap.invalidateSize();
                     }, 200);
 
+                    setTimeout(function () {
+                        globalMap.invalidateSize();
+                    }, 500);
+
                     window.addEventListener('resize', function () {
                         globalMap.invalidateSize();
                     });
+
+                    if (window.ResizeObserver) {
+                        const ro = new ResizeObserver(function () {
+                            globalMap.invalidateSize();
+                        });
+                        const mapEl = document.getElementById('globalShipmentMap');
+                        if (mapEl) ro.observe(mapEl);
+                    }
 
                     // --- 3D Globe Mode (globe.gl) ---
                     const btnMode2D = document.getElementById('btnMode2D');

@@ -1044,7 +1044,14 @@
                 }
 
                 setTimeout(() => { map.invalidateSize(); }, 200);
+                setTimeout(() => { map.invalidateSize(); }, 500);
                 window.addEventListener('resize', () => { map.invalidateSize(); });
+
+                if (window.ResizeObserver) {
+                    const ro = new ResizeObserver(() => { map.invalidateSize(); });
+                    const mapEl = document.getElementById('shipmentMap');
+                    if (mapEl) ro.observe(mapEl);
+                }
 
                 window.resetShipmentMap = function () {
                     if (bounds.isValid()) {
