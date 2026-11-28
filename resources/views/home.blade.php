@@ -52,86 +52,9 @@
                         </div>
                     </div>
 
-                    <!-- Sharp Responsive Container Cargo Ship SVG Illustration -->
-                    <div class="hidden md:flex items-center justify-center shrink-0">
-                        <div class="relative p-2">
-                            <svg class="w-72 lg:w-80 h-auto drop-shadow-2xl" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Sky & Cloud accents -->
-                                <circle cx="280" cy="40" r="18" fill="#F8FAFC" fill-opacity="0.1"/>
-                                <path d="M25 60 C35 50, 55 50, 65 60 C75 52, 95 55, 100 65 L20 65 Z" fill="#FFFFFF" fill-opacity="0.08"/>
-
-                                <!-- Ocean Water Waves (Back Layer) -->
-                                <path d="M0 148 C45 142, 90 154, 135 148 C180 142, 225 154, 270 148 C305 143, 325 150, 340 148 L340 180 L0 180 Z" fill="#0369A1" fill-opacity="0.45"/>
-                                <path d="M0 156 C50 150, 100 160, 150 154 C200 148, 250 160, 300 154 C320 151, 330 153, 340 153 L340 180 L0 180 Z" fill="#0284C7" fill-opacity="0.6"/>
-
-                                <!-- Ship Hull (Deep Navy #0F172A) -->
-                                <path d="M35 130 L65 156 L270 156 L295 130 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                                <!-- Red Waterline Strip -->
-                                <path d="M50 143 L65 156 L270 156 L283 143 Z" fill="#E11D48"/>
-                                <!-- Hull Highlight Line -->
-                                <line x1="45" y1="135" x2="288" y2="135" stroke="#38BDF8" stroke-width="1.5"/>
-
-                                <!-- Tier 1 Containers (Bottom) -->
-                                <rect x="75" y="112" width="36" height="17" rx="2" fill="#0284C7" stroke="#BAE6FD" stroke-width="1"/>
-                                <line x1="87" y1="112" x2="87" y2="129" stroke="#BAE6FD" stroke-width="0.8"/>
-                                <line x1="99" y1="112" x2="99" y2="129" stroke="#BAE6FD" stroke-width="0.8"/>
-
-                                <rect x="114" y="112" width="36" height="17" rx="2" fill="#059669" stroke="#A7F3D0" stroke-width="1"/>
-                                <line x1="126" y1="112" x2="126" y2="129" stroke="#A7F3D0" stroke-width="0.8"/>
-                                <line x1="138" y1="112" x2="138" y2="129" stroke="#A7F3D0" stroke-width="0.8"/>
-
-                                <rect x="153" y="112" width="36" height="17" rx="2" fill="#D97706" stroke="#FDE68A" stroke-width="1"/>
-                                <line x1="165" y1="112" x2="165" y2="129" stroke="#FDE68A" stroke-width="0.8"/>
-                                <line x1="177" y1="112" x2="177" y2="129" stroke="#FDE68A" stroke-width="0.8"/>
-
-                                <rect x="192" y="112" width="36" height="17" rx="2" fill="#6366F1" stroke="#C7D2FE" stroke-width="1"/>
-                                <line x1="204" y1="112" x2="204" y2="129" stroke="#C7D2FE" stroke-width="0.8"/>
-                                <line x1="216" y1="112" x2="216" y2="129" stroke="#C7D2FE" stroke-width="0.8"/>
-
-                                <!-- Tier 2 Containers (Middle) -->
-                                <rect x="79" y="93" width="36" height="17" rx="2" fill="#E11D48" stroke="#FECDD3" stroke-width="1"/>
-                                <line x1="91" y1="93" x2="91" y2="110" stroke="#FECDD3" stroke-width="0.8"/>
-                                <line x1="103" y1="93" x2="103" y2="110" stroke="#FECDD3" stroke-width="0.8"/>
-
-                                <rect x="118" y="93" width="36" height="17" rx="2" fill="#0284C7" stroke="#BAE6FD" stroke-width="1"/>
-                                <line x1="130" y1="93" x2="130" y2="110" stroke="#BAE6FD" stroke-width="0.8"/>
-                                <line x1="142" y1="93" x2="142" y2="110" stroke="#BAE6FD" stroke-width="0.8"/>
-
-                                <rect x="157" y="93" width="36" height="17" rx="2" fill="#0D9488" stroke="#99F6E4" stroke-width="1"/>
-                                <line x1="169" y1="93" x2="169" y2="110" stroke="#99F6E4" stroke-width="0.8"/>
-                                <line x1="181" y1="93" x2="181" y2="110" stroke="#99F6E4" stroke-width="0.8"/>
-
-                                <!-- Tier 3 Containers (Top) -->
-                                <rect x="122" y="74" width="36" height="17" rx="2" fill="#4F46E5" stroke="#E0E7FF" stroke-width="1"/>
-                                <line x1="134" y1="74" x2="134" y2="91" stroke="#E0E7FF" stroke-width="0.8"/>
-                                <line x1="146" y1="74" x2="146" y2="91" stroke="#E0E7FF" stroke-width="0.8"/>
-
-                                <!-- Ship Bridge / Navigation Superstructure (Aft) -->
-                                <rect x="236" y="82" width="36" height="48" rx="3" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
-                                <!-- Navigation Bridge Windows -->
-                                <rect x="240" y="87" width="7" height="6" rx="1.5" fill="#0284C7"/>
-                                <rect x="250" y="87" width="7" height="6" rx="1.5" fill="#0284C7"/>
-                                <rect x="260" y="87" width="7" height="6" rx="1.5" fill="#0284C7"/>
-                                <!-- Bridge Decks -->
-                                <line x1="236" y1="98" x2="272" y2="98" stroke="#CBD5E1" stroke-width="1"/>
-                                <line x1="236" y1="110" x2="272" y2="110" stroke="#CBD5E1" stroke-width="1"/>
-
-                                <!-- Exhaust Funnel / Smokestack -->
-                                <path d="M246 64 L262 64 L260 82 L248 82 Z" fill="#0284C7" stroke="#38BDF8" stroke-width="1"/>
-                                <rect x="246" y="64" width="16" height="4" fill="#0F172A"/>
-
-                                <!-- Communications & Radar Mast -->
-                                <line x1="254" y1="46" x2="254" y2="64" stroke="#E2E8F0" stroke-width="2"/>
-                                <line x1="248" y1="52" x2="260" y2="52" stroke="#E2E8F0" stroke-width="1.5"/>
-                                <circle cx="254" cy="45" r="3" fill="#38BDF8"/>
-
-                                <!-- Bow Waves & Foam -->
-                                <path d="M30 144 C22 138, 15 148, 10 146" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M33 150 C26 148, 18 156, 12 153" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
-                                <circle cx="18" cy="144" r="2" fill="#E0F2FE"/>
-                                <circle cx="24" cy="140" r="1.5" fill="#BAE6FD"/>
-                            </svg>
-                        </div>
+                    <!-- Realistic Container Cargo Ship Vessel Image -->
+                    <div class="w-full lg:w-96 shrink-0">
+                        <img src="{{ asset('images/cargo-ship.jpg') }}" alt="CargoTrace Vessel" class="w-full h-44 md:h-52 object-cover rounded-xl shadow-lg border border-white/10">
                     </div>
                 </div>
 
