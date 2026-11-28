@@ -4,7 +4,7 @@
         <a href="/" class="inline-flex items-center justify-center mb-2 hover:opacity-90 transition">
             <x-application-logo class="h-10 w-auto text-slate-900" />
         </a>
-        <p class="text-xs text-slate-500 font-medium">Masuk ke akun Anda</p>
+        <p class="text-xs text-slate-500 font-medium">Sistem Pelacakan Kargo Kapal Laut & Kontainer (Maritime Sea Freight)</p>
     </div>
 
     <!-- Session Status -->

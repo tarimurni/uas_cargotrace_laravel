@@ -3,10 +3,10 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <h2 class="font-bold text-xl text-gray-900 leading-tight">
-                    {{ __('Dashboard Operasional CargoTrace') }}
+                    {{ __('Dashboard Operasional Maritime Sea Freight') }}
                 </h2>
                 <p class="text-xs text-gray-500 mt-1">
-                    Selamat datang kembali, <span class="font-bold text-gray-800">{{ Auth::user()->name }}</span>
+                    Monitoring rute pelayaran kapal, status kontainer laut, dan performa pelabuhan global. Selamat datang, <span class="font-bold text-gray-800">{{ Auth::user()->name }}</span>
                     (Hak Akses: <span class="uppercase font-semibold text-indigo-600">{{ Auth::user()->role }}</span>)
                 </p>
             </div>
@@ -184,9 +184,9 @@
                     <div>
                         <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                            Global Shipment Map (Peta Distribusi Global)
+                            Global Shipment Map (Peta Pelayaran Kapal Laut Global)
                         </h3>
-                        <p class="text-xs text-gray-500 mt-0.5">Visualisasi rute dan sebaran kargo aktif lintas benua secara real-time</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Visualisasi rute pelayaran kapal laut dan pergerakan kontainer aktif antar-pelabuhan secara real-time</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 text-xs">

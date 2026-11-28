@@ -17,23 +17,23 @@
                     @csrf
 
                     <div>
-                        <label for="name" class="block text-sm font-medium text-gray-700">Nama Perusahaan Carrier *</label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}" required placeholder="Contoh: Maersk Line, DHL Express" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                        <label for="name" class="block text-sm font-medium text-gray-700">Nama Perusahaan Carrier / Pelayaran *</label>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" required placeholder="Contoh: Maersk Line, MSC, CMA CGM, Evergreen" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                         @error('name') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label for="code" class="block text-sm font-medium text-gray-700">Kode Unik Carrier *</label>
-                            <input type="text" name="code" id="code" value="{{ old('code') }}" required placeholder="Contoh: MAEU, DHL, FDX" class="mt-1 block w-full uppercase font-mono rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <label for="code" class="block text-sm font-medium text-gray-700">Kode Unik Carrier (SCAC) *</label>
+                            <input type="text" name="code" id="code" value="{{ old('code') }}" required placeholder="Contoh: MAEU, MSCU, CMAC, EGLV" class="mt-1 block w-full uppercase font-mono rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                             @error('code') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
                             <label for="service_type" class="block text-sm font-medium text-gray-700">Tipe Layanan *</label>
                             <select name="service_type" id="service_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                                <option value="multimodal" {{ old('service_type') === 'multimodal' ? 'selected' : '' }}>Multimodal (Kombinasi)</option>
-                                <option value="sea" {{ old('service_type') === 'sea' ? 'selected' : '' }}>Sea Freight (Laut)</option>
+                                <option value="sea" {{ old('service_type', 'sea') === 'sea' ? 'selected' : '' }}>Sea Freight (Kargo Laut & Kontainer)</option>
+                                <option value="multimodal" {{ old('service_type') === 'multimodal' ? 'selected' : '' }}>Multimodal (Laut & Darat)</option>
                                 <option value="air" {{ old('service_type') === 'air' ? 'selected' : '' }}>Air Freight (Udara)</option>
                                 <option value="land" {{ old('service_type') === 'land' ? 'selected' : '' }}>Land Freight (Darat)</option>
                             </select>

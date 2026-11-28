@@ -6,10 +6,10 @@
                     <svg class="w-6 h-6 text-[#0284C7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                     </svg>
-                    Home - Pelacakan Kargo Saya
+                    Home - Pelacakan Kargo Kapal Laut & Kontainer
                 </h2>
                 <p class="text-xs text-gray-500 mt-0.5">
-                    Selamat datang di portal pelacakan mandiri kargo dan logistik CargoTrace.
+                    Portal mandiri monitoring pelayaran kapal, status kontainer laut, dan pelabuhan tujuan CargoTrace.
                 </p>
             </div>
 
@@ -37,7 +37,7 @@
                             Halo, {{ Auth::user()->name }}! 👋
                         </h1>
                         <p class="text-sm text-slate-300 leading-relaxed">
-                            Pantau pergerakan kontainer, lokasi kapal/armada kargo, jadwal kedatangan (ETA), serta update status pengiriman Anda secara transparan dan akurat.
+                            Pantau pergerakan kontainer laut (FCL/LCL/Reefer), armada kapal kargo, estimasi sandar pelabuhan (ETA), serta update status logistik maritime Anda secara transparan dan akurat.
                         </p>
                     </div>
 
@@ -118,7 +118,7 @@
                         <input type="text"
                                name="search"
                                value="{{ request('search') }}"
-                               placeholder="Lacak cepat nomor shipment (contoh: CT-202611-001) atau nama kargo..."
+                               placeholder="Lacak cepat nomor shipment / BL (contoh: CT-2026-001) atau jenis kontainer..."
                                class="w-full pl-11 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 outline-none transition">
                     </div>
 

@@ -9,12 +9,13 @@ class LocationSeeder extends Seeder
 {
     /**
      * Run the database seeds.
+     * Specializing strictly in major international and regional seaports.
      */
     public function run(): void
     {
         $locations = [
             [
-                'name' => 'Pelabuhan Tanjung Priok',
+                'name' => 'Pelabuhan Tanjung Priok (Port of Tanjung Priok)',
                 'code' => 'IDTPP',
                 'type' => 'seaport',
                 'city' => 'Jakarta Utara',
@@ -23,16 +24,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 106.8837700,
             ],
             [
-                'name' => 'Terminal Kargo Soekarno-Hatta (CGK)',
-                'code' => 'IDCGK',
-                'type' => 'airport',
-                'city' => 'Tangerang',
-                'country' => 'Indonesia',
-                'latitude' => -6.1275000,
-                'longitude' => 106.6537000,
-            ],
-            [
-                'name' => 'Pelabuhan Tanjung Perak',
+                'name' => 'Pelabuhan Tanjung Perak (Port of Tanjung Perak)',
                 'code' => 'IDSUB',
                 'type' => 'seaport',
                 'city' => 'Surabaya',
@@ -41,7 +33,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 112.7336000,
             ],
             [
-                'name' => 'Pelabuhan Belawan',
+                'name' => 'Pelabuhan Belawan (Port of Belawan)',
                 'code' => 'IDBLW',
                 'type' => 'seaport',
                 'city' => 'Medan',
@@ -50,7 +42,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 98.6942000,
             ],
             [
-                'name' => 'Port of Singapore (PSA)',
+                'name' => 'Port of Singapore (PSA Pasir Panjang)',
                 'code' => 'SGSIN',
                 'type' => 'seaport',
                 'city' => 'Singapore',
@@ -68,7 +60,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 103.5506000,
             ],
             [
-                'name' => 'Port of Rotterdam',
+                'name' => 'Port of Rotterdam (Maasvlakte Terminal)',
                 'code' => 'NLRTM',
                 'type' => 'seaport',
                 'city' => 'Rotterdam',
@@ -77,7 +69,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 4.1458000,
             ],
             [
-                'name' => 'Port of Shanghai',
+                'name' => 'Port of Shanghai (Yangshan Deep Water Port)',
                 'code' => 'CNSHA',
                 'type' => 'seaport',
                 'city' => 'Shanghai',
@@ -86,7 +78,7 @@ class LocationSeeder extends Seeder
                 'longitude' => 121.4737000,
             ],
             [
-                'name' => 'Port of Los Angeles',
+                'name' => 'Port of Los Angeles (Pier 400)',
                 'code' => 'USLAX',
                 'type' => 'seaport',
                 'city' => 'Los Angeles',
@@ -95,18 +87,36 @@ class LocationSeeder extends Seeder
                 'longitude' => -118.2673000,
             ],
             [
-                'name' => 'Port of Melbourne',
-                'code' => 'AUMEL',
+                'name' => 'Port of Sydney (Port Botany Terminal)',
+                'code' => 'AUSYD',
                 'type' => 'seaport',
-                'city' => 'Melbourne',
+                'city' => 'Sydney',
                 'country' => 'Australia',
-                'latitude' => -37.8136000,
-                'longitude' => 144.9631000,
+                'latitude' => -33.9744000,
+                'longitude' => 151.2153000,
+            ],
+            [
+                'name' => 'Port of Hamburg (Waltershof Terminal)',
+                'code' => 'DEHAM',
+                'type' => 'seaport',
+                'city' => 'Hamburg',
+                'country' => 'Germany',
+                'latitude' => 53.5353000,
+                'longitude' => 9.9872000,
+            ],
+            [
+                'name' => 'Port of Busan (Busan New Port)',
+                'code' => 'KRPUS',
+                'type' => 'seaport',
+                'city' => 'Busan',
+                'country' => 'South Korea',
+                'latitude' => 35.1028000,
+                'longitude' => 129.0403000,
             ],
         ];
 
         foreach ($locations as $location) {
-            Location::firstOrCreate(
+            Location::updateOrCreate(
                 ['code' => $location['code']],
                 $location
             );

@@ -25,7 +25,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label for="code" class="block text-sm font-medium text-gray-700">Kode Lokasi (UN/LOCODE / IATA)</label>
-                            <input type="text" name="code" id="code" value="{{ old('code') }}" placeholder="Contoh: IDTPP, IDCGK, SGSIN" class="mt-1 block w-full uppercase font-mono rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <input type="text" name="code" id="code" value="{{ old('code') }}" placeholder="Contoh: IDTPP, IDSUB, SGSIN, NLRTM" class="mt-1 block w-full uppercase font-mono rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                             @error('code') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
 

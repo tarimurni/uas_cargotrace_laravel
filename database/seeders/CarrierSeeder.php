@@ -9,6 +9,7 @@ class CarrierSeeder extends Seeder
 {
     /**
      * Run the database seeds.
+     * Specializing strictly in Maritime Sea Freight and Container Lines.
      */
     public function run(): void
     {
@@ -16,8 +17,40 @@ class CarrierSeeder extends Seeder
             [
                 'name' => 'Maersk Line',
                 'code' => 'MAEU',
-                'contact_email' => 'service@maersk.com',
+                'contact_email' => 'support@maersk.com',
                 'contact_phone' => '+62-21-5299-1000',
+                'service_type' => 'sea',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Mediterranean Shipping Company (MSC)',
+                'code' => 'MSCU',
+                'contact_email' => 'id-info@msc.com',
+                'contact_phone' => '+62-21-2997-7000',
+                'service_type' => 'sea',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'CMA CGM Group',
+                'code' => 'CMAC',
+                'contact_email' => 'dja.customerservice@cma-cgm.com',
+                'contact_phone' => '+62-21-2994-2000',
+                'service_type' => 'sea',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Evergreen Marine Corporation',
+                'code' => 'EGLV',
+                'contact_email' => 'biz@evergreen-marine.com',
+                'contact_phone' => '+62-21-520-2288',
+                'service_type' => 'sea',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Meratus Line',
+                'code' => 'MRTS',
+                'contact_email' => 'cs@meratusline.com',
+                'contact_phone' => '+62-31-329-2288',
                 'service_type' => 'sea',
                 'is_active' => true,
             ],
@@ -26,29 +59,29 @@ class CarrierSeeder extends Seeder
                 'code' => 'SMDR',
                 'contact_email' => 'cs@samudera.id',
                 'contact_phone' => '+62-21-5696-2000',
-                'service_type' => 'multimodal',
+                'service_type' => 'sea',
                 'is_active' => true,
             ],
             [
-                'name' => 'DHL Global Forwarding',
-                'code' => 'DHL',
-                'contact_email' => 'support@dhl.co.id',
-                'contact_phone' => '+62-21-7917-8000',
-                'service_type' => 'air',
+                'name' => 'Ocean Network Express (ONE)',
+                'code' => 'ONEY',
+                'contact_email' => 'id.cs@one-line.com',
+                'contact_phone' => '+62-21-3000-8888',
+                'service_type' => 'sea',
                 'is_active' => true,
             ],
             [
-                'name' => 'FedEx Express Freight',
-                'code' => 'FDX',
-                'contact_email' => 'freight@fedex.com',
-                'contact_phone' => '+62-21-7599-8800',
-                'service_type' => 'air',
+                'name' => 'Hapag-Lloyd',
+                'code' => 'HLCU',
+                'contact_email' => 'indonesia@hlag.com',
+                'contact_phone' => '+62-21-2927-5000',
+                'service_type' => 'sea',
                 'is_active' => true,
             ],
         ];
 
         foreach ($carriers as $carrier) {
-            Carrier::firstOrCreate(
+            Carrier::updateOrCreate(
                 ['code' => $carrier['code']],
                 $carrier
             );

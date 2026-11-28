@@ -102,8 +102,17 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
-                            <label for="cargo_type" class="block text-sm font-medium text-gray-700">Kategori / Jenis Kargo *</label>
-                            <input type="text" name="cargo_type" id="cargo_type" value="{{ old('cargo_type', $shipment->cargo_type) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <label for="cargo_type" class="block text-sm font-medium text-gray-700">Kategori / Jenis Kargo Laut *</label>
+                            <input type="text" name="cargo_type" id="cargo_type" list="maritime_cargo_types" value="{{ old('cargo_type', $shipment->cargo_type) }}" required placeholder="Contoh: 40ft FCL Container, 20ft FCL Container, Reefer Container, LCL Sea Cargo, Bulk Cargo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <datalist id="maritime_cargo_types">
+                                <option value="40ft FCL Container">
+                                <option value="20ft FCL Container">
+                                <option value="Reefer Container">
+                                <option value="LCL Sea Cargo">
+                                <option value="Bulk Cargo">
+                                <option value="Breakbulk Cargo">
+                                <option value="ISO Tank Container">
+                            </datalist>
                             @error('cargo_type') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
 
