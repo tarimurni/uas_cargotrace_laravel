@@ -515,6 +515,27 @@
                         });
                     }
 
+                    function createVesselMarkerIcon(isDelayed = false) {
+                        const bgColor = isDelayed ? 'bg-rose-600' : 'bg-[#0284C7]';
+                        const pulseColor = isDelayed ? 'bg-rose-400' : 'bg-sky-400';
+                        return L.divIcon({
+                            className: 'custom-div-icon',
+                            html: `
+                                <div class="relative flex items-center justify-center cursor-pointer group">
+                                    <span class="animate-ping absolute inline-flex h-9 w-9 rounded-full ${pulseColor} opacity-75"></span>
+                                    <div class="w-9 h-9 rounded-full ${bgColor} ring-2 ring-white flex items-center justify-center text-white shadow-xl hover:scale-110 transition duration-150">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            `,
+                            iconSize: [36, 36],
+                            iconAnchor: [18, 18],
+                            popupAnchor: [0, -20]
+                        });
+                    }
+
                     globalRoutes.forEach(function (s) {
                         if (!s.origin || !s.origin.lat || !s.destination || !s.destination.lat) return;
 
@@ -586,6 +607,38 @@
                         originMarker.bindPopup(popupHtml);
                         destMarker.bindPopup(popupHtml);
                         polyline.bindPopup(popupHtml);
+
+                        // If shipment is IN_TRANSIT, render Ocean Blue cargo ship marker along the sea corridor
+                        if (s.status === 'IN_TRANSIT') {
+                            const shipLat = (origLatLng[0] + destLatLng[0]) / 2;
+                            const shipLng = (origLatLng[1] + destLatLng[1]) / 2;
+                            const vesselMarker = L.marker([shipLat, shipLng], {
+                                icon: createVesselMarkerIcon(s.is_delayed)
+                            }).addTo(globalMap);
+
+                            const vesselPopupHtml = `
+                                <div class="p-2.5 min-w-[220px] text-xs">
+                                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5 mb-2">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 uppercase">
+                                            🚢 POSISI KAPAL (IN TRANSIT)
+                                        </span>
+                                        <a href="${s.url}" class="font-mono font-bold text-sky-600 hover:underline">${s.shipment_number}</a>
+                                    </div>
+                                    <div class="space-y-1 text-slate-600">
+                                        <div class="font-bold text-slate-900">${s.carrier_name}</div>
+                                        <div class="text-[11px]"><span class="text-slate-400">Rute:</span> ${s.origin.city} &rarr; ${s.destination.city}</div>
+                                        <div class="text-[11px]"><span class="text-slate-400">Muatan:</span> ${s.cargo_type}</div>
+                                        ${s.is_delayed ? '<div class="text-rose-600 font-bold text-[11px] mt-1 bg-rose-50 p-1 rounded border border-rose-200">&#x26A0; Mengalami Keterlambatan Pelayaran</div>' : ''}
+                                    </div>
+                                    <div class="mt-2.5 pt-1.5 border-t border-slate-100 text-right">
+                                        <a href="${s.url}" class="inline-flex items-center font-bold text-sky-600 hover:text-sky-800 text-[11px]">
+                                            Buka Detail Kargo &rarr;
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                            vesselMarker.bindPopup(vesselPopupHtml);
+                        }
                     });
 
                     const btnReset = document.getElementById('btnResetGlobalMap');

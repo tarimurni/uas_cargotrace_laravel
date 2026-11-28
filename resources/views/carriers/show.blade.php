@@ -1,8 +1,9 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Detail Carrier: ' . $carrier->name) }}
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex items-center gap-2">
+                <svg class="w-6 h-6 text-sky-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/></svg>
+                <span>{{ __('Detail Carrier: ' . $carrier->name) }}</span>
             </h2>
             <div class="space-x-2">
                 @can('update', $carrier)

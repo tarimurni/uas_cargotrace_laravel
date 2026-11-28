@@ -15,9 +15,13 @@
                         {{ str_replace('_', ' ', $shipment->current_status) }}
                     </span>
                 </div>
-                <p class="text-xs text-gray-500 mt-1">
-                    Customer: <span class="font-semibold text-gray-700">{{ $shipment->customer?->name }}</span> |
-                    Carrier: <span class="font-semibold text-gray-700">{{ $shipment->carrier?->name }} ({{ $shipment->carrier?->code }})</span>
+                <p class="text-xs text-gray-500 mt-1 flex items-center gap-1.5 flex-wrap">
+                    <span>Customer: <span class="font-semibold text-gray-700">{{ $shipment->customer?->name }}</span></span>
+                    <span>|</span>
+                    <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-sky-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/></svg>
+                        Carrier: <span class="font-semibold text-gray-700">{{ $shipment->carrier?->name }} ({{ $shipment->carrier?->code }})</span>
+                    </span>
                 </p>
             </div>
 
@@ -359,8 +363,51 @@
                     </div>
                     <div class="p-3 bg-gray-50 rounded-lg">
                         <span class="text-xs text-gray-500">Layanan Carrier</span>
-                        <div class="text-base font-semibold text-gray-900 capitalize mt-0.5">{{ $shipment->carrier?->service_type }} Freight</div>
+                        <div class="text-base font-semibold text-gray-900 capitalize mt-0.5 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/></svg>
+                            <span>{{ $shipment->carrier?->service_type }} Freight</span>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Carrier & Vessel Information Card -->
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-[#0284C7]">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 text-[#0284C7] flex items-center justify-center shrink-0 shadow-xs">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Perusahaan Pelayaran / Maritime Carrier</span>
+                            <h3 class="text-lg font-bold text-gray-900 mt-0.5 flex items-center gap-2">
+                                <span>{{ $shipment->carrier?->name ?? 'Maritime Shipping Line' }}</span>
+                                <span class="font-mono text-xs font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded border border-sky-200">
+                                    {{ $shipment->carrier?->code ?? 'N/A' }}
+                                </span>
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-gray-500 mt-1">
+                                <span>Layanan: <strong class="text-gray-700 capitalize">{{ $shipment->carrier?->service_type ?? 'sea' }} Freight</strong></span>
+                                <span>&bull;</span>
+                                <span>Email: <strong class="text-gray-700">{{ $shipment->carrier?->contact_email ?? '-' }}</strong></span>
+                                <span>&bull;</span>
+                                <span>Telepon: <strong class="text-gray-700">{{ $shipment->carrier?->contact_phone ?? '-' }}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    @if($shipment->carrier)
+                        <div class="shrink-0">
+                            <a href="{{ route('carriers.show', $shipment->carrier) }}" class="inline-flex items-center px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold shadow-2xs transition gap-1.5">
+                                <svg class="w-4 h-4 text-sky-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/>
+                                </svg>
+                                <span>Detail Pelayaran</span>
+                                <span class="text-slate-400">&rarr;</span>
+                            </a>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -908,6 +955,29 @@
 
                 const bounds = L.latLngBounds();
                 const routePoints = [];
+                const isShipmentInTransit = @json(strtoupper($shipment->current_status) === 'IN_TRANSIT');
+
+                // Helper to create sharp Ocean Blue Cargo Ship DivIcon
+                function createVesselMarkerIcon(isDelayed = false) {
+                    const bgColor = isDelayed ? 'bg-rose-600' : 'bg-[#0284C7]';
+                    const pulseColor = isDelayed ? 'bg-rose-400' : 'bg-sky-400';
+                    return L.divIcon({
+                        className: 'custom-div-icon',
+                        html: `
+                            <div class="relative flex items-center justify-center cursor-pointer">
+                                <span class="animate-ping absolute inline-flex h-10 w-10 rounded-full ${pulseColor} opacity-75"></span>
+                                <div class="w-10 h-10 rounded-full ${bgColor} ring-2 ring-white flex items-center justify-center text-white shadow-xl hover:scale-110 transition duration-150">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20 16.5L18.5 21H5.5L4 16.5H20ZM6 11H9V14.5H6V11ZM10.5 11H13.5V14.5H10.5V11ZM15 11H18V14.5H15V11ZM8 7.5H11V9.5H8V7.5ZM12.5 7.5H15.5V9.5H12.5V7.5ZM14 3H16V6H14V3Z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 20],
+                        popupAnchor: [0, -22],
+                    });
+                }
 
                 // Helper to create responsive Pin DivIcons
                 function createPinIcon(bgColor, ringColor, svgPath, isPulse = false) {
@@ -959,7 +1029,9 @@
                         routePoints.push(cpLatLng);
 
                         let icon;
-                        if (cp.is_latest) {
+                        if (cp.is_latest && (isShipmentInTransit || cp.status.toLowerCase().includes('transit') || cp.status.toLowerCase().includes('vessel') || cp.status.toLowerCase().includes('sea') || cp.status.toLowerCase().includes('berth'))) {
+                            icon = createVesselMarkerIcon(cp.is_exception);
+                        } else if (cp.is_latest) {
                             icon = createPinIcon('bg-blue-600', 'ring-blue-300',
                                 '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />',
                                 true
@@ -979,8 +1051,8 @@
                             .bindPopup(`
                                 <div class="p-1 min-w-[220px]">
                                     <div class="mb-1">
-                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${cp.is_exception ? 'bg-rose-100 text-rose-800' : (cp.is_latest ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-700')} uppercase">
-                                            ${cp.is_latest ? '★ POSISI TERKINI' : (cp.is_exception ? '⚠️ KENDALA / EXCEPTION' : 'CHECKPOINT #' + (idx + 1))}
+                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${cp.is_exception ? 'bg-rose-100 text-rose-800' : (cp.is_latest ? 'bg-sky-100 text-sky-800' : 'bg-gray-100 text-gray-700')} uppercase">
+                                            ${cp.is_latest && isShipmentInTransit ? '🚢 POSISI KAPAL TERKINI (IN TRANSIT)' : (cp.is_latest ? '★ POSISI TERKINI' : (cp.is_exception ? '⚠️ KENDALA / EXCEPTION' : 'CHECKPOINT #' + (idx + 1)))}
                                         </span>
                                     </div>
                                     <h4 class="font-bold text-gray-900 text-sm leading-tight">${cp.status}</h4>
@@ -1036,6 +1108,26 @@
                             dashArray: '8, 8'
                         }).addTo(map);
                     }
+                }
+
+                // If shipment is IN_TRANSIT without intermediate checkpoints, place a vessel marker along the maritime route
+                if (checkpoints.length === 0 && isShipmentInTransit && origin.lat && destination.lat) {
+                    const midLat = (origin.lat + destination.lat) / 2;
+                    const midLng = (origin.lng + destination.lng) / 2;
+                    const vesselMarker = L.marker([midLat, midLng], {
+                        icon: createVesselMarkerIcon(@json($shipment->is_delayed))
+                    }).addTo(map);
+                    bounds.extend([midLat, midLng]);
+                    vesselMarker.bindPopup(`
+                        <div class="p-1 min-w-[220px]">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 uppercase mb-1">
+                                🚢 POSISI KAPAL TERKINI (IN TRANSIT)
+                            </span>
+                            <h4 class="font-bold text-gray-900 text-sm leading-tight">Kapal Kargo Sedang Berlayar</h4>
+                            <p class="text-xs text-gray-700 mt-1">${origin.city} &rarr; ${destination.city}</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5 font-mono">Perkiraan Posisi di Koridor Maritim</p>
+                        </div>
+                    `);
                 }
 
                 // Auto-fit bounds
