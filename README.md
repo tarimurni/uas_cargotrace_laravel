@@ -1,15 +1,22 @@
-# CargoTrace - Intelligent Logistics & Shipment Tracking Platform
+# CargoTrace - Maritime Container & Vessel Tracking Platform
 
-> **A modern, enterprise-ready logistics platform built with Laravel 12, Tailwind CSS, Leaflet.js, and Chart.js.**  
+> **A modern, enterprise-ready maritime logistics platform built with Laravel 12, Tailwind CSS, Leaflet.js, and Chart.js.**  
 > Features strict role-based access control (RBAC), deterministic shipment lifecycle transitions, intelligent ETA/delay severity engine, historical GPS tracking, external weather & geocoding integrations, and a production-grade Sanctum REST API.
+
+🌐 **Live Deployment**: [https://cargotrace-maritime.up.railway.app](https://cargotrace-maritime.up.railway.app)
 
 ---
 
 ## 📌 Project Overview
 
-**CargoTrace** is a comprehensive multi-tier logistics and cargo tracking web application and API engine. Designed for logistics enterprises, freight forwarders, and end customers, CargoTrace provides real-time visibility into multi-modal shipments (sea, air, land), cargo condition monitoring, automated exception handling, interactive geospatial maps, and predictive delay analytics.
+**CargoTrace** is a comprehensive logistics and container tracking platform specifically tailored for **Maritime Sea Freight & Container Shipping**. Designed for global shipping lines, freight forwarders, port operators, and cargo consignees, CargoTrace provides end-to-end visibility into ocean freight operations—tracking container vessels across major international trade lanes (e.g., Southeast Asia, Europe, North America, and Australia).
 
-The application adheres to clean architecture principles by decoupling business logic into a dedicated **Service Layer**, enforcing strict database constraints, providing in-app customer notifications, and offering a fully tested JSON REST API with complete Postman documentation.
+The system features dedicated interfaces optimized for distinct user roles:
+- **Customer Experience Portal**: Tailored for cargo owners with a streamlined **Customer Home (`/home`)** dashboard featuring realistic container vessel imagery, quick shipment tracking, private consignment manifests, and a centralized **In-App Notification Center (`/notifications`)**.
+- **Admin & Logistics Operator Hub**: Robust operational command center with real-time metrics, Chart.js analytics, container status transitions, incident reporting, seaport & carrier master data governance, and tamper-proof audit trails.
+- **Geospatial & 3D Globe Visualization**: Seamless navigation between high-definition **2D Leaflet Maps** (powered by OpenStreetMap and Esri World Street/Satellite tiles with custom maritime vessel icons) and an interactive **3D Global Globe (`globe.gl`)** for visualizing transoceanic routes and active voyage arcs.
+
+The application adheres to clean architecture principles by decoupling business logic into a dedicated **Service Layer**, enforcing strict database constraints, and offering a fully tested JSON REST API with complete Postman documentation.
 
 ---
 
@@ -51,14 +58,15 @@ CargoTrace addresses these challenges through:
 - **Exception & Incident Management**:
   - Track logistical exceptions (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`).
   - Status lifecycle: `OPEN`, `INVESTIGATING`, `RESOLVED` with detection and resolution timestamps.
-- **Interactive Maps & Weather Intelligence**:
-  - **Leaflet.js + OpenStreetMap** route and checkpoint visualization with markers, polylines, and popups.
-  - **Open-Meteo API** integration for live weather conditions (temperature, wind speed, weather code interpretation) at destination/checkpoints with timeout and graceful fallbacks.
-  - **Nominatim Geocoding API** for reverse geocoding GPS coordinates.
-- **In-App Customer Notifications**:
-  - Automated notification triggers for status transitions, delay alerts, and newly logged exceptions.
-  - Dynamic bell notification counter badge in the navigation bar.
-  - Notification management center (mark individual or all as read).
+- **Interactive Maps & 3D Globe Visualization**:
+  - **Leaflet.js + OpenStreetMap & Esri World Imagery**: Route, seaport checkpoints, and vessel markers with custom ocean vessel icons, popups, and route polylines.
+  - **3D Global Globe (`globe.gl`)**: Interactive WebGL 3D globe modal and map view toggles to visualize global shipping lanes, vessel locations, and arcs.
+  - **Open-Meteo API**: Live maritime weather integration (temperature, wind speed, weather conditions) at destination seaports with graceful fallbacks.
+  - **Nominatim Geocoding API**: Reverse geocoding for geographic port and checkpoint coordinates.
+- **Dedicated Customer Portal (`/home`, `/shipments`, `/notifications`)**:
+  - Replaces complex operational dashboards with a clean, welcoming **Customer Home** featuring realistic vessel imagery, tracking quick-search, and quick status summaries.
+  - Dedicated private **Shipments** list restricted to customer-owned consignments with voyage timelines and condition reports.
+  - Comprehensive **Notification Center** with real-time unread badges for status updates, delays, and exceptions.
 - **Full REST API (Laravel Sanctum)**:
   - Token-based authentication (`/api/register`, `/api/login`, `/api/logout`, `/api/user`).
   - Paginated CRUD endpoints for Shipments, Items, Tracking, Carriers, Locations, and Exceptions.
@@ -381,7 +389,7 @@ erDiagram
 
 ## 🧪 Running Tests
 
-CargoTrace includes a comprehensive suite of **146 automated unit and feature tests (538 assertions)** covering authentication, authorization, CRUD validation, state transitions, delay matrices, and API endpoints.
+CargoTrace includes a comprehensive suite of **150 automated unit and feature tests (557 assertions)** covering authentication, authorization, CRUD validation, state transitions, delay matrices, and API endpoints.
 
 To safeguard local MySQL demo data, the test suite is configured in [phpunit.xml](file:///c:/xampp/htdocs/cargotrace/phpunit.xml) to execute against an **isolated in-memory SQLite database** (`:memory:`):
 
